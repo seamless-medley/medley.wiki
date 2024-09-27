@@ -4,6 +4,14 @@ Thank you for your interest in Medley!
 
 This guide will walk you through the process of setting up and running the beta version of Medley.
 
+## Table of content
+- [Prerequisites](#prerequisites)
+- [Setting up](#setting-up-medley-with-docker-compose)
+- [Prepare your music and jingles](#prepare-your-music-and-jingles)
+- [Configure Medley](#configure-medley)
+- [Starting Medley](#starting-medley)
+- [Adding the bot to your server](#adding-the-bot-to-your-server)
+
 ## Getting Started
 
 ### Prerequisites
@@ -53,9 +61,6 @@ services:
       - /Music-Station/musics:/data/musics
       - /Music-Station/medley-drops:/data/medley-drops
 ```
-
-### Adjust the following in the `docker-compose.yml` file   
-   - Update the volume paths to match your local directory structure.
 
 ### Prepare your music and jingles
         
