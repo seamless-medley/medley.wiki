@@ -1,1 +1,2 @@
-Test sidebar
+- [Home](Home)
+- [Beta Testing](Beta-Testing)

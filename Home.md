@@ -1,1 +1,3 @@
-Welcome to the medley wiki!
+# Medley wiki
+
+### [Beta Testing](Beta-Testing)
