@@ -402,7 +402,10 @@ automatons:
       ```
 
       - Each collection corresponds to a subdirectory in your music folder.
-      - You can set special properties for collections, see [configuration file documentations](#) for more detail
+      - You can set special properties for collections
+      
+  - Please see [configuration file documentations](#) for more detail
+
 
    - Profiles
 
