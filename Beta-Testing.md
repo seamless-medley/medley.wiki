@@ -485,3 +485,24 @@ You can now interact with it using the slash commands, try `/medley` to see the 
 > 
 > If you're not the server owner, you may need to ask for permission or have an administrator add the bot for you.
 
+## Spotify Integration
+Medley now includes Spotify integration, allowing users to easily request songs or artists by sharing Spotify URLs in Discord.
+
+This feature enhances the music discovery capabilities.
+
+> [!NOTE]
+> Medley does not support playing music directly from Spotify.
+>
+> This integration is solely for matching and requesting tracks that are already in your local music collection.
+> Playing or downloading content directly from Spotify would violate their terms and conditions.
+
+### Requirements for Spotify Integration:
+
+- Music files in your collection must have Spotify IDs embedded using custom tags:
+  - Use `SPOTIFY:TRACK` tag for Spotify Track IDs
+  - Use `SPOTIFY:ARTIST` tag for Spotify Artist IDs
+
+### Setting up Spotify Integration:
+
+1. Ensure your music files are properly tagged with Spotify IDs.
+2. Enable the [Message Content Intent](https://discord.com/developers/docs/topics/gateway#privileged-intents) enabled to read messages and detect Spotify URLs for your Discord bot.
