@@ -505,4 +505,4 @@ This feature enhances the music discovery capabilities.
 ### Setting up Spotify Integration:
 
 1. Ensure your music files are properly tagged with Spotify IDs.
-2. Enable the [Message Content Intent](https://discord.com/developers/docs/topics/gateway#privileged-intents) enabled to read messages and detect Spotify URLs for your Discord bot.
+2. Enable the [Message Content Intent](https://discord.com/developers/docs/topics/gateway#privileged-intents) for your Discord bot, to allow messages reading.
