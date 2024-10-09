@@ -499,7 +499,7 @@ Here's how to do it:
 
 You can now interact with it using the slash commands, try `/medley` to see the available commands.
 
-> [!NOTE]
+> [!IMPORTANT]
 > Ensure you have the necessary permissions on the Discord server to add bots. 
 > 
 > If you're not the server owner, you may need to ask for permission or have an administrator add the bot for you.
@@ -509,7 +509,7 @@ Medley now includes Spotify integration, allowing users to easily request songs 
 
 This feature enhances the music discovery capabilities.
 
-> [!NOTE]
+> [!IMPORTANT]
 > Medley does not support playing music directly from Spotify.
 >
 > This integration is solely for matching and requesting tracks that are already in your local music collection.
