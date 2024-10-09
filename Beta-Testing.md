@@ -455,9 +455,24 @@ automatons:
 
 After you've set up your configuration and run the Docker container, Medley will start up. 
 
+- Navigate to the directory containing your `docker-compose.yml`
+- Start Medley and its associated services using Docker Compose:
+  ```sh
+  docker-compose up -d
+  ```
+- View the logs to ensure Medley is starting up properly
+  ```sh
+  docker-compose logs -f medley
+  ```
+
 Upon startup, you'll see some important information displayed in your console. Here's what to expect:
 
 [[https://github.com/seamless-medley/medley/blob/main/assets/startup.png]]      
+
+- To stop Medley and its associated services:
+  ```sh
+  docker-compose down
+  ```
 
 
 ### Adding the bot to your server
