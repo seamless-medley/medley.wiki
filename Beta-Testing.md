@@ -11,6 +11,7 @@ This guide will walk you through the process of setting up and running the beta 
 - [Configure Medley](#configure-medley)
 - [Starting Medley](#starting-medley)
 - [Adding the bot to your server](#adding-the-bot-to-your-server)
+- [Spotify Integration](#spotify-integration)
 
 ## Getting Started
 
