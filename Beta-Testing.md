@@ -31,6 +31,10 @@ Before you begin, ensure you have the following:
 4. MongoDB
    - You need to have a MongoDB instance running that Medley can connect to.
 
+5. Discord server
+    - The beta version of Medley currently only supports Discord as an audio output target.
+    - You must have administrative privileges on the server to add the Medley bot.
+
 ### Setting Up Medley with Docker Compose
 
 We provide an example `docker-compose.yml` file that sets up both Medley and MongoDB. This is the recommended method for most users.
