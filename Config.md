@@ -5,9 +5,8 @@
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/seamless-medley/medley/refs/heads/main/packages/radio/medley-schema.json
 
-# This is for the future use, but must be defined
-server:
-  port: 3001
+# server:
+#   port: 3001
 
 db:
   driver: mongodb
@@ -203,7 +202,7 @@ automatons:
 
 - Server
 
-    You can specify the port on which the server will run. The default is `3001`. *Only used for future use.*
+    You can specify the port on which the server will run. The default is `3001`.
 
 - Database
     
