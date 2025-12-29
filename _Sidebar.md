@@ -1,2 +1,4 @@
 - [Home](Home)
 - [Beta Testing](Beta-Testing)
+- [Configuration](Config)
+- [Troubleshooting](Troubleshooting)
