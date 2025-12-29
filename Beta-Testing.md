@@ -7,9 +7,11 @@ This guide will walk you through the process of setting up and running the beta 
 ## Table of content
 - [Prerequisites](#prerequisites)
 - [Setting up](#setting-up-medley-with-docker-compose)
+- [WebRTC Configuration](#webrtc-configuration)
 - [Prepare your music and jingles](#prepare-your-music-and-jingles)
 - [Configure Medley](#configure-medley)
 - [Starting Medley](#starting-medley)
+- [Web UI](#web-ui)
 - [Adding the bot to your server](#adding-the-bot-to-your-server)
 - [Spotify Integration](#spotify-integration)
 
@@ -55,10 +57,15 @@ services:
 
   radio:
     image: ghcr.io/seamless-medley/medley:latest
-    restart: always
+    restart: unless-stopped
     depends_on:
       - mongo
+    ports:
+      - 3001:3001
+      - 9989:9989
     environment:
+      # MEDLEY_DEFAULT_RTC_IP: 192.168.1.100
+      # MEDLEY_DEFAULT_RTC_PORT: 9989
       LOG_PRETTY: use-colors
       FORCE_COLOR: 3
     volumes:
@@ -66,6 +73,32 @@ services:
       - /Music-Station/musics:/data/musics
       - /Music-Station/medley-drops:/data/medley-drops
 ```
+
+### WebRTC Configuration
+
+Medley uses WebRTC (Web Real-Time Communication) for audio playback in web browsers. 
+
+The following environment variables allow you to configure the WebRTC connection settings.
+
+#### `MEDLEY_DEFAULT_RTC_IP`
+
+This setting is **required only when** you want to play audio from a browser running on a **different machine** than the one hosting Docker.
+
+- **When to set**: If your browser and Docker host are on different machines (e.g., Docker running on a server, browser on your laptop)
+- **Value**: Set this to your Docker host machine's IP address (e.g., `192.168.1.100`)
+- **When to skip**: If the browser and Docker are running on the same machine, leave this commented out
+
+#### `MEDLEY_DEFAULT_RTC_PORT`
+
+This setting allows you to change the WebRTC port from the default value of 9989.
+
+> [!IMPORTANT]
+> Please note that:
+> - The port must be available on your host machine
+> - You **must** update the port forwarding in the `ports` section
+>    - The port forwarding format is `<host-port>:<container-port>`
+>    - Both the host port and container port must be **identical** for WebRTC to work correctly
+>    - Example: if changing to port 8888, update the ports section from default value `9989:9989` to `8888:8888`
 
 ### Prepare your music and jingles
         
@@ -174,11 +207,6 @@ This section shows an example of how the setup would look like, feel free to cha
 
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/seamless-medley/medley/refs/heads/main/packages/radio/medley-schema.json
-
-# This is for the future use, but must be defined
-server:
-  port: 3001
-
 db:
   driver: mongodb
   url: mongodb://mongo:27017
@@ -475,6 +503,41 @@ Upon startup, you'll see some important information displayed in your console. H
   docker-compose down
   ```
 
+### Web UI
+
+Once Medley is running, you can access the web UI to listen to your radio stations.
+
+> [!NOTE]
+> The web UI currently supports listening to stations.
+>
+> Features for managing stations and browsing the music library will be available in future releases.
+
+**Accessing the Web UI:**
+
+- **Local access**: If you're on the same machine as Docker, open your browser and go to:
+  ```
+  http://localhost:3001
+  ```
+
+- **Remote access**: If you're accessing from a different machine on your network:
+  ```
+  http://<docker-host-ip>:3001
+  ```
+  Replace `<docker-host-ip>` with your Docker host machine's IP address (e.g., `http://192.168.1.100:3001`)
+
+**Port Configuration:**
+
+The web UI runs on port 3001 by default. This is configured in the `ports` section of the `docker-compose.yml`:
+```yaml
+ports:
+  - 3001:3001
+```
+
+If port 3001 is already in use on your host machine, you can change the host port (the first number) while keeping the container port (the second number) as 3001:
+```yaml
+ports:
+  - 8080:3001  # Access via http://localhost:8080
+```
 
 ### Adding the bot to your server
 
@@ -486,10 +549,10 @@ Here's how to do it:
 
    Once Medley is running, scan the log output for a line tagged with "automaton". 
    
-   It will contain an "OAuthURL" that looks something like this:
+   It will contain an `Ready!` that looks something like this:
 
    ```
-   INFO: [automaton]-[<your_bot_name>] - OAUthURL: https://discord.com/api/oauth2/authorize?client_id=<your_client_id>&scope=bot+applications.commands&permissions=<some number>
+   INFO: [automaton]-[<your_bot_name>] - Ready! Use this link to add the bot to your server: https://discord.com/api/oauth2/authorize?client_id=<your_client_id>&scope=bot+applications.commands&permissions=<some number>
    ```
 
 2. Open the URL in your web browser.
