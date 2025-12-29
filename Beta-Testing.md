@@ -1,6 +1,6 @@
 # Medley Beta Testing Guide
 
-Thank you for your interest in Medley! 
+Thank you for your interest in Medley!
 
 This guide will walk you through the process of setting up and running the beta version of Medley.
 
@@ -61,7 +61,9 @@ services:
     depends_on:
       - mongo
     ports:
+      # Web UI
       - 3001:3001
+      # WebRTC
       - 9989:9989
     environment:
       # MEDLEY_DEFAULT_RTC_IP: 192.168.1.100
@@ -76,7 +78,7 @@ services:
 
 ### WebRTC Configuration
 
-Medley uses WebRTC (Web Real-Time Communication) for audio playback in web browsers. 
+Medley uses WebRTC (Web Real-Time Communication) for audio playback in web browsers.
 
 The following environment variables allow you to configure the WebRTC connection settings.
 
@@ -101,13 +103,13 @@ This setting allows you to change the WebRTC port from the default value of 9989
 >    - Example: if changing to port 8888, update the ports section from default value `9989:9989` to `8888:8888`
 
 ### Prepare your music and jingles
-        
+
 This section shows an example of how the setup would look like, feel free to change what you see fit.
 
-   - Music Collections: 
-   
-        The `/data/musics` directory (mapped to `/Music-Station/musics` on your host) is where you should place your music files. 
-        
+   - Music Collections:
+
+        The `/data/musics` directory (mapped to `/Music-Station/musics` on your host) is where you should place your music files.
+
         Organize your music into subdirectories within this folder. Each subdirectory represents a separate music collection, mood, or category.
 
         Example structure:
@@ -143,12 +145,12 @@ This section shows an example of how the setup would look like, feel free to cha
                 └── ...
         ```
 
-   - Jingles (Drops): 
-   
-        The `/data/drops` directory (mapped to `/Music-Station/medley-drops` on your host) is where you should place your jingle files. 
-        
-        These are short audio clips that Medley uses for various purposes. 
-        
+   - Jingles (Drops):
+
+        The `/data/drops` directory (mapped to `/Music-Station/medley-drops` on your host) is where you should place your jingle files.
+
+        These are short audio clips that Medley uses for various purposes.
+
         Organize your jingles into the following subdirectories:
         ```
         /Music-Station/medley-drops/
@@ -186,14 +188,14 @@ This section shows an example of how the setup would look like, feel free to cha
                 ├── fresh_track.wav
                 └── ...
      ```
-     - `intros/`: This directory contains station intro jingles. 
-     
+     - `intros/`: This directory contains station intro jingles.
+
         These are typically played at the start of a session to identify your station/profile.
 
-     - `request_sweepers/`: This directory contains jingles to be inserted before playing tracks requested by users. 
+     - `request_sweepers/`: This directory contains jingles to be inserted before playing tracks requested by users.
 
-     - `jingles/`: This directory contains jingles used for transitioning between music collections. 
-     
+     - `jingles/`: This directory contains jingles used for transitioning between music collections.
+
         The subdirectories represent different transition types:
         - `to_blue/`: Transitions to blue moods
         - `blue_to_easy/`: Transitions from blue to relaxed moods
@@ -399,7 +401,7 @@ automatons:
    Detailed explanation of the configuration:
 
    - Database
-        
+
         The MongoDB url and credentials.
 
 
@@ -436,7 +438,7 @@ automatons:
 
       - Each collection corresponds to a subdirectory in your music folder.
       - You can set special properties for collections
-      
+
   - Please see [configuration file documentations](#) for more detail
 
 
@@ -482,7 +484,7 @@ automatons:
 
 ### Starting Medley
 
-After you've set up your configuration and run the Docker container, Medley will start up. 
+After you've set up your configuration and run the Docker container, Medley will start up.
 
 - Navigate to the directory containing your `docker-compose.yml`
 - Start Medley and its associated services using Docker Compose:
@@ -496,7 +498,7 @@ After you've set up your configuration and run the Docker container, Medley will
 
 Upon startup, you'll see some important information displayed in your console. Here's what to expect:
 
-[[https://github.com/seamless-medley/medley/blob/main/assets/startup.png]]      
+[[https://github.com/seamless-medley/medley/blob/main/assets/startup.png]]
 
 - To stop Medley and its associated services:
   ```sh
@@ -547,8 +549,8 @@ Here's how to do it:
 
 1. Look for the OAuth URL in Medley's log output:
 
-   Once Medley is running, scan the log output for a line tagged with "automaton". 
-   
+   Once Medley is running, scan the log output for a line tagged with "automaton".
+
    It will contain an `Ready!` that looks something like this:
 
    ```
@@ -564,8 +566,8 @@ Here's how to do it:
 You can now interact with it using the slash commands, try `/medley` to see the available commands.
 
 > [!IMPORTANT]
-> Ensure you have the necessary permissions on the Discord server to add bots. 
-> 
+> Ensure you have the necessary permissions on the Discord server to add bots.
+>
 > If you're not the server owner, you may need to ask for permission or have an administrator add the bot for you.
 
 ## Spotify Integration
